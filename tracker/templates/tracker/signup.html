@@ -1,0 +1,21 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Signup - Budget Manager</title>
+    <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+</head>
+<body class="center-page">
+    <div class="box">
+        <h2>Create Account</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-green">Sign Up</button>
+        </form>
+        <div class="links">
+            <p>Pehle se account hai? <a href="{% url 'login' %}">Login karein</a></p>
+        </div>
+    </div>
+</body>
+</html>

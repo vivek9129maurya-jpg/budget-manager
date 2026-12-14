@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gmail OTP Login</title>
+    <link rel="stylesheet" href="{% static 'tracker/style.css' %}">
+</head>
+<body class="center-page">
+    <div class="box">
+        <h2>Gmail OTP Login</h2>
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+        <form method="POST">
+            {% csrf_token %}
+            <label>Apna Registered Gmail dalein:</label>
+            <input type="email" name="email" placeholder="example@gmail.com" required>
+            <button type="submit" class="btn btn-blue">Send OTP</button>
+        </form>
+        <div class="links">
+            <p><a href="{% url 'login' %}">Password se Login karein</a></p>
+        </div>
+    </div>
+</body>
+</html>
